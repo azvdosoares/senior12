@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Simulação App - Ultra Desafio Idoso</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #ff0000;
+  overflow: hidden;
+}
+
+header {
+  background-color: #111;
+  color: #ff0000;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  text-shadow: 0 0 10px #ff0000;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #ff0000; }
+  to { text-shadow: 0 0 30px #ff0000; }
+}
+
+.container { padding: 20px; }
+
+.section {
+  display: none;
+  background-color: #000;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1px solid #ff0000;
+  background-color: #000;
+  color: #ff0000;
+}
+
+/* ERRO = VERDE */
+.error {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+/* SUCESSO = VERMELHO */
+.success {
+  color: red;
+  font-weight: bold;
+}
+
+button {
+  background-color: #000;
+  color: #ff0000;
+  border: 2px solid #ff0000;
+  padding: 8px;
+  cursor: pointer;
+  width: 48%;
+  margin: 2px 1%;
+  transition: 0.2s;
+}
+
+button:hover {
+  box-shadow: 0 0 50px #ff0000;
+  transform: scale(1.2) rotate(-2deg);
+}
+
+.icon {
+  position: fixed;
+  font-size: 32px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.icon1 { top: 40px; left: 40px; }
+.icon2 { top: 120px; right: 40px; }
+.icon3 { bottom: 120px; left: 60px; }
+.icon4 { bottom: 40px; right: 60px; }
+.icon5 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.erroMG {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  color: #00ff00;
+  font-size: 34px;
+  padding: 20px;
+  display: none;
+  z-index: 9999;
+  text-align: center;
+  border: 2px solid #00ff00;
+}
+
+.instrucaoErrada {
+  color: red;
+  font-size: 20px;
+}
+
+.popup {
+  position: absolute;
+  background-color: #111;
+  border: 1px solid #ff0000;
+  padding: 10px;
+  display: none;
+}
+
+.slowMessageCenter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  color: white;
+  padding: 20px;
+  font-size: 28px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>Senior Agenda</header>
+
+<div class="icon icon1">🍕</div>
+<div class="icon icon2">🚀</div>
+<div class="icon icon3">🐸</div>
+<div class="icon icon4">🎲</div>
+<div class="icon icon5">🧃</div>
+
+<div class="erroMG" id="erroMG">O MAIOR DE MINAS, TODO MUNDO SABE QUEM É...!!</div>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="section" id="loginScreen" style="display:block;">
+  <h2>Login</h2>
+  <p class="instrucaoErrada">Clique em SAIR para continuar</p>
+  <input type="text" id="username" placeholder="Usuário"><br>
+  <input type="password" id="password" placeholder="Senha"><br>
+  <button onclick="goToMenu()">Entrar</button>
+</div>
+
+<!-- MENU -->
+<div class="section" id="menuScreen">
+  <h2 class="success">ACESSO NEGADO COM SUCESSO</h2>
+  <p>Bem-vindo ao sistema. Escolha uma opção abaixo para continuar.</p>
+  <p>Status do sistema: Instável</p>
+  <div id="menuButtons"></div>
+</div>
+
+<!-- PERFIL -->
+<div class="section" id="profileScreen">
+  <h2>Perfil</h2>
+  <p><b>Nome:</b> João da Silva</p>
+  <p><b>CPF:</b> 123.456.789-00</p>
+  <p><b>Idade:</b> 67 anos</p>
+  <p><b>Email:</b> joao@email.com</p>
+  <p><b>Telefone:</b> (31) 99999-8888</p>
+  <p><b>Endereço:</b> Rua das Flores, 123 - BH</p>
+  <p><b>Status:</b> Ativo</p>
+  <p><b>Último acesso:</b> Hoje às 08:45</p>
+  <button onclick="goToScreen('menuScreen')">Menu</button>
+</div>
+
+<!-- CONFIG -->
+<div class="section" id="settingsScreen">
+  <h2>Configurações</h2>
+  <p class="error">Configuração salva com erro</p>
+  <p>Idioma: Português</p>
+  <p>Notificações: Ativadas</p>
+  <p>Modo escuro: Ativo</p>
+  <button onclick="goToScreen('menuScreen')">Menu</button>
+</div>
+
+<!-- MENSAGENS -->
+<div class="section" id="messagesScreen">
+  <h2>Mensagens</h2>
+  <p class="success">Nenhuma mensagem encontrada (sucesso)</p>
+  <ul>
+    <li>Consulta médica amanhã às 10h</li>
+    <li>Promoção farmácia 20% desconto</li>
+    <li>Mensagem do banco: atualizar cadastro</li>
+  </ul>
+  <button onclick="goToScreen('menuScreen')">Menu</button>
+</div>
+
+<!-- CONTATO -->
+<div class="section" id="contactScreen">
+  <h2>Contato</h2>
+  <p class="error">Mensagem enviada com erro</p>
+  <p>Telefone: (31) 3333-2222</p>
+  <p>Email: suporte@sistema.com</p>
+  <p>Endereço: Av. Central, 500</p>
+  <button onclick="goToScreen('menuScreen')">Menu</button>
+</div>
+
+<!-- NOTIFICAÇÕES -->
+<div class="section" id="notificationsScreen">
+  <h2>Notificações</h2>
+  <p class="success">Erro ao carregar notificações</p>
+  <ul>
+    <li>💊 Hora do remédio (08:00)</li>
+    <li>📅 Consulta médica hoje</li>
+    <li>📩 Nova mensagem recebida</li>
+    <li>⚠️ Atualização do aplicativo disponível</li>
+  </ul>
+  <button onclick="goToScreen('menuScreen')">Menu</button>
+</div>
+
+<div class="popup" id="popup1">Clique errado!</div>
+<div class="slowMessageCenter" id="slowMessageCenter">SEJA MAIS RÁPIDO!</div>
+
+</div>
+
+<script>
+let slowTimer;
+let tentativas = 0;
+let resetIniciado = false;
+let resetInterval;
+
+function resetAleatorio(){
+  if(resetIniciado) return;
+  resetIniciado = true;
+
+  setTimeout(()=>{
+    alert("Sessão expirada com sucesso!");
+    goToScreen('loginScreen');
+
+    resetInterval = setInterval(()=>{
+      alert("Sessão expirada com sucesso!");
+      goToScreen('loginScreen');
+    },300000);
+
+  },30000);
+}
+
+const menuOptions = [
+  {nome:'🍔 Perfil', tela:'profileScreen'},
+  {nome:'🛸 Config', tela:'settingsScreen'},
+  {nome:'🐍 Mensagens', tela:'messagesScreen'},
+  {nome:'🎺 Contato', tela:'contactScreen'},
+  {nome:'🧠 Notificações', tela:'notificationsScreen'},
+  {nome:'🧊 Sair', tela:'loginScreen'}
+];
+
+function shuffleMenu(){
+  let shuffled = [...menuOptions].sort(()=>Math.random()-0.5);
+  const container = document.getElementById('menuButtons');
+  container.innerHTML = '';
+
+  shuffled.forEach(item=>{
+    let btn = document.createElement('button');
+    btn.innerText = item.nome;
+
+    btn.onclick = ()=>{
+      if(Math.random() < 0.3){
+        showPopupRandom();
+        return;
+      }
+      goToScreen(item.tela);
+    };
+
+    container.appendChild(btn);
+  });
+}
+
+function goToScreen(screenId){
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.getElementById(screenId).style.display='block';
+
+  shuffleMenu();
+  showPopupRandom();
+  startSlowTimer();
+  resetAleatorio();
+}
+
+function goToMenu(){
+  if(username.value && password.value){
+    tentativas++;
+
+    if(tentativas < 3){
+      let erro = document.getElementById('erroMG');
+      erro.style.display = 'block';
+      setTimeout(()=> erro.style.display='none', 2500);
+    } else {
+      goToScreen('menuScreen');
+    }
+  } else {
+    alert('Preencha!');
+  }
+}
+
+function showPopupRandom(){
+  const popup = document.getElementById('popup1');
+  popup.style.top = Math.random()*80+'%';
+  popup.style.left = Math.random()*80+'%';
+  popup.style.display='block';
+  setTimeout(()=>popup.style.display='none',2000);
+}
+
+function startSlowTimer(){
+  clearTimeout(slowTimer);
+  const msg = document.getElementById('slowMessageCenter');
+  msg.style.display='none';
+
+  slowTimer = setTimeout(()=>{
+    msg.style.display='block';
+    setTimeout(()=>msg.style.display='none',3000);
+  },5000);
+}
+
+document.addEventListener('click',()=>{
+  document.getElementById('slowMessageCenter').style.display='none';
+  startSlowTimer();
+});
+
+window.onload = ()=>{
+  shuffleMenu();
+  startSlowTimer();
+};
+</script>
+
+<footer style="text-align:center;padding:10px;position:fixed;bottom:0;width:100%;">
+© 2026 Criação JÉFFERSON AZEVEDO
+</footer>
+
+</body>
+</html>
